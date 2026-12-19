@@ -1,0 +1,18 @@
+{{ define "main" }}
+<article>
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{ if eq .Section "blog" }}
+  <ul class="posts">
+    {{ range .Pages.ByDate.Reverse }}<li><span class="date">{{ .Date.Format "2006-01-02" }}</span> <a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Summary }}<br><span class="summary">{{ . | plainify | truncate 200 }}</span>{{ end }}</li>
+    {{ end }}
+  </ul>
+  {{ else }}
+  <ol class="pages">
+    {{ range .Pages.ByWeight }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Description }}. {{ . }}{{ end }}</li>
+    {{ end }}
+  </ol>
+  {{ end }}
+</article>
+{{ partial "comments.html" . }}
+{{ end }}

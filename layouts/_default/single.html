@@ -1,0 +1,17 @@
+{{ define "main" }}
+<article>
+  <h1>{{ .Title }}</h1>
+  {{ if eq .Section "blog" }}<p class="meta">{{ .Date.Format "January 2, 2006" }}</p>{{ end }}
+  {{ with .Params.lede }}<p class="lede">{{ . | markdownify }}</p>{{ end }}
+  {{ if .Params.toc }}<div class="toc"><p><strong>On this page</strong></p>{{ .TableOfContents }}</div>{{ end }}
+  {{ .Content }}
+  {{ if and .Parent (eq .Section "synthesis") }}{{ template "pager" . }}{{ end }}
+</article>
+{{ partial "comments.html" . }}
+{{ end }}
+{{ define "pager" }}
+<p class="pager">
+{{ with .NextInSection }}<a href="{{ .RelPermalink }}">&larr; {{ .Title }}</a>{{ end }}
+{{ with .PrevInSection }}<span class="right"><a href="{{ .RelPermalink }}">{{ .Title }} &rarr;</a></span>{{ end }}
+</p>
+{{ end }}

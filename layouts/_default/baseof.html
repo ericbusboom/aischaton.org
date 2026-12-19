@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="{{ site.LanguageCode }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}: {{ site.Params.tagline }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+{{ with .Description }}<meta name="description" content="{{ . }}">{{ else }}<meta name="description" content="{{ site.Params.subtitle }}">{{ end }}
+<link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">{{ end }}
+</head>
+<body>
+<header class="site">
+  <p class="name"><a href="{{ "/" | relURL }}">aischaton.org</a></p>
+  <nav>
+    {{ range site.Menus.main }}<a href="{{ .URL | relURL }}"{{ if eq (strings.TrimSuffix "/" .URL) (strings.TrimSuffix "/" $.RelPermalink) }} class="here"{{ end }}>{{ .Name }}</a>
+    {{ end }}
+  </nav>
+</header>
+<main>
+{{ block "main" . }}{{ end }}
+</main>
+<footer class="site">
+  <p>aischaton.org. Written by Eric Busboom. The source for every page is on <a href="{{ site.Params.repo }}">GitHub</a>, and so are the comments.</p>
+</footer>
+</body>
+</html>

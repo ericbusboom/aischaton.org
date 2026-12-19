@@ -1,0 +1,53 @@
+baseURL = "https://aischaton.org/"
+languageCode = "en-us"
+title = "aischaton"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  tagline = "Immanentize Immediately!"
+  subtitle = "Notes against AI doom, and a list of what it would take to be sure."
+  repo = "https://github.com/ericbusboom/aischaton.org"
+
+[markup.goldmark.renderer]
+  unsafe = true
+[markup.goldmark.parser.attribute]
+  title = true
+  block = true
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+
+[menus]
+  [[menus.main]]
+    name = "The Case"
+    url = "/synthesis/the-case/"
+    weight = 10
+  [[menus.main]]
+    name = "How We Die"
+    url = "/how-we-die/"
+    weight = 20
+  [[menus.main]]
+    name = "Eschatology"
+    url = "/eschatology/"
+    weight = 30
+  [[menus.main]]
+    name = "Compendium"
+    url = "/compendium/"
+    weight = 40
+  [[menus.main]]
+    name = "Synthesis"
+    url = "/synthesis/"
+    weight = 50
+  [[menus.main]]
+    name = "Open Problems"
+    url = "/open-problems/"
+    weight = 60
+  [[menus.main]]
+    name = "Blog"
+    url = "/blog/"
+    weight = 70
+  [[menus.main]]
+    name = "About"
+    url = "/about/"
+    weight = 80

@@ -1,0 +1,9 @@
+{{ $path := .RelPermalink }}
+{{ $title := printf "Comment on %s (%s)" .Title $path }}
+{{ $body := printf "Page: %s\n\n" .Permalink }}
+<aside class="comments">
+  <p><strong>Comments.</strong> Discussion of this page happens on GitHub.
+  <a href="{{ site.Params.repo }}/issues/new?title={{ $title | urlquery }}&amp;body={{ $body | urlquery }}">Leave a comment</a>
+  or <a href="{{ site.Params.repo }}/issues?q={{ printf "is:issue \"%s\" in:title" $path | urlquery }}">read what others said</a>.
+  You need a GitHub account to post.</p>
+</aside>
