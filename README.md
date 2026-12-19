@@ -1,2 +1,2 @@
 # aischaton.org
-aischaton.org webite
+aischaton.org website
