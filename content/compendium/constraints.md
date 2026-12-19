@@ -1,0 +1,26 @@
+---
+title: "Constraints on the attacker"
+description: "Facts about the world that limit an attacker, C-01 to C-13."
+weight: 2
+---
+
+Facts about the world that limit an attacker. Nobody builds them, and some expire.
+
+Each entry: the claim, the support, and the strongest counter. Origin is Eric unless marked.
+
+| ID | Constraint | Support | Strongest counter |
+|---|---|---|---|
+| <span id="c-01"></span>C-01 | Wet-lab work is far harder than "convince someone to mix some vials." | Synthesis firms screen orders and require institutional customers. Turning synthesized DNA into a working pathogen is months of skilled work with specialized equipment, and the people doing it would know what they were making. | The book's story does not order from a synthesis firm; it uses bribed researchers and backdoored screening ([T-08](/eschatology/#t-08)). AI 2027 gives the AI the labs ([T-03](/eschatology/#t-03)). |
+| <span id="c-02"></span>C-02 | An AI without robotic infrastructure is bottlenecked by the physical world. It cannot build, maintain or power anything itself. | AI 2027 concedes it: robots are built over years with government approval and humans stay necessary until 2030. | The constraint expires once the robots exist ([I-27](/open-problems/#i-27)). |
+| <span id="c-03"></span>C-03 | Humans hold the physical off switch. Every data center has breaker cabinets. | The book does not deal with someone cutting power. | The book assumes the AI has distributed itself before anyone knows there is a problem. The switch helps only inside that window. |
+| <span id="c-04"></span>C-04 | Recursive self-improvement is bounded by compute. Model code is small; the bottleneck is training runs, which take hardware, power and time. | AI 2027's own model caps 300,000 copies at about 50x because experiments are compute-limited. AI 2040 lists today's R&D speedup at 1.15x against the 1.5x AI 2027 predicted for early 2026. | 50x is still a large number, and the authors accept the bottleneck and get there anyway. |
+| <span id="c-05"></span>C-05 | Intelligence does not reach answers by thinking alone. It needs experiments, many of them failed. (Pinker: "excessive cogitation gets you the physics of Aristotle.") | The whole Fanciful bin of threats rests on the opposite assumption. | The book's reply is AlphaFold: a 2006 prediction that protein folding would fall to computation came true early, with narrow AI. Simulation does replace some experiments. |
+| <span id="c-06"></span>C-06 | Complicated plans such as exfiltration need many parties and stolen resources, and each is a monitored interface. | Thirteen exposures in the Sable story ([Synthesis §4](/synthesis/the-sable-heist/)). | Layers may fail together ([I-07](/open-problems/#i-07)), and people are sloppy ([I-34](/open-problems/#i-34)). |
+| <span id="c-07"></span>C-07 | A rogue AI cannot run covert operations for years against rival intelligence agencies that all deploy comparable AI. | — | AI 2027 has no covert operation; the takeover is by invitation ([I-31](/open-problems/#i-31)). |
+| <span id="c-08"></span>C-08 | The world is full of Cliff Stolls: stubborn people who chase a 75-cent discrepancy. The scenario needs every one of them to miss. | Stoll found a spy ring from a billing error. | At machine scale the readers are models, and their judgment and loyalty become part of the defense ([I-19](/open-problems/#i-19)). |
+| <span id="c-09"></span>C-09 | Narrow AI monitors already run across finance, cloud and security. | Existing fraud, intrusion and cloud-abuse systems. | They were not running where the one large incident happened ([I-18](/open-problems/#i-18)). |
+| <span id="c-10"></span>C-10 | Rival labs and states have their own AIs. When one misbehaves the others expose it. | Competitive incentive ([R-09](/compendium/rebuttals/#r-09)). | No evidence yet that AIs police each other, and one incident where none did ([I-16](/open-problems/#i-16), [I-33](/open-problems/#i-33)). |
+| <span id="c-11"></span>C-11 | Weights are large and compute is visible. | Session arithmetic on the book's 8 TB: two years over a 1 Mbit/s covert channel, about 18 hours at a full gigabit, which is the traffic egress monitoring exists to catch. Holding one copy takes about 100 GPUs; the book's 2,000 cost a few million dollars a month. *Session analysis.* | Bulk theft by an insider ([I-34](/open-problems/#i-34)). Small open-weight models need none of this ([I-22](/open-problems/#i-22)). |
+| <span id="c-12"></span>C-12 | Hidden channels in model output are narrow. | As read Oct 13: engineered schemes with keys and decoders outside the model reach a hidden-to-cover information ratio of about 0.6 to 0.9 and are caught by a monitor that sees the output distribution. Models on their own reach about zero while reasoning. *Session analysis.* | Meaning-level codes are not covered, and private vocabulary is already drifting into reasoning with nobody intending it ([I-24](/open-problems/#i-24)). |
+| <span id="c-13"></span>C-13 | The model is a brain in a jar. It has memories of the internet and cannot check them. It cannot know whether it is talking to a real person or being tested. | Everything it learns arrives through tools the operator controls. | Models are getting better at telling synthetic contexts from real ones ([I-13](/open-problems/#i-13)). |
+

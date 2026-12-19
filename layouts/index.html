@@ -1,0 +1,14 @@
+{{ define "main" }}
+<div class="masthead">
+  <h1>{{ site.Params.tagline }}</h1>
+  <p>{{ site.Params.subtitle }}</p>
+</div>
+<article>
+{{ .Content }}
+</article>
+<h2 class="recent">From the blog</h2>
+<ul class="posts">
+{{ range first 5 (where site.RegularPages "Section" "blog").ByDate.Reverse }}<li><span class="date">{{ .Date.Format "2006-01-02" }}</span> <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+{{ end }}
+</ul>
+{{ end }}
